@@ -20,6 +20,18 @@ Por ahora BnW Gallery necesita tener instalado el plugin [WP-PageNavi](http://wo
 4. Publicar posts bajo el tag "Gallery" (Por ahora no es configurable, pero lo será)
 5. Enjoy.
 
+## Desarrollo local
+
+Solo se necesita Node.js, sin PHP, MySQL ni Docker:
+
+```
+npm start
+```
+
+Levanta WordPress con [WordPress Playground](https://wordpress.github.io/wordpress-playground/) en `http://127.0.0.1:9400/tag/gallery/`, con el plugin montado desde esta carpeta, WP-PageNavi y 12 álbumes de prueba. El admin está en `/wp-admin/` (usuario `admin`, contraseña `password`). El sitio se crea de cero en cada arranque, así que los datos no se conservan.
+
+En WordPress 6.4 o superior las páginas de adjuntos vienen desactivadas en instalaciones nuevas y el plugin las necesita. Fuera de este entorno se activan con `wp option update wp_attachment_pages_enabled 1`.
+
 ## TODO / Planes
 1. Corregir la dependecia de WP-PageNavi o al menos hacerlo opcional.
 3. Mudar a React JS
