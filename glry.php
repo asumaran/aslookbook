@@ -26,14 +26,22 @@ add_filter( 'single_template', 'glry_single_template' );
 add_filter( 'query_vars', 'add_query_vars' );
 // add_action( 'generate_rewrite_rules', 'my_rewrite_rules' );
 
+// Must run on every request, otherwise the next rewrite flush drops the album URLs
+add_action( 'init', 'glry_add_endpoint' );
+
 register_activation_hook( __FILE__, 'glry_activation');
 
+
+function glry_add_endpoint()
+{
+  add_rewrite_endpoint('album', EP_PERMALINK);
+}
 
 function glry_activation()
 {
   global $wp_rewrite;
 
-  add_rewrite_endpoint('album', EP_PERMALINK);
+  glry_add_endpoint();
 
   $wp_rewrite->flush_rules();
 }

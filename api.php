@@ -1,6 +1,6 @@
 <?php
 
-require('.././../../wp-load.php');
+require(dirname(__DIR__, 3) . '/wp-load.php');
 
 if( isset($_GET['action']) ){
 
@@ -17,10 +17,12 @@ if( isset($_GET['action']) ){
     $args = array(  /*'numberposts' => -1,*/
             'paged'   => $paged,
             'tax_query' => array(
-                      'taxonomy' => 'tag',
-                      'field' => 'slug',
-                      'terms' => 'gallery'
-                      ) );
+                      array(
+                        'taxonomy' => 'post_tag',
+                        'field' => 'slug',
+                        'terms' => 'gallery'
+                      )
+                    ) );
 
     $get_albums = new WP_query($args);
     $order = 0;
@@ -41,7 +43,7 @@ if( isset($_GET['action']) ){
         ));
 
         if ($photos) {
-          $first_photo = array_shift(array_slice($photos, 0, 1));
+          $first_photo = reset($photos);
           $thumbnail_src = wp_get_attachment_image_src($first_photo->ID);
         }
       }
@@ -57,7 +59,7 @@ if( isset($_GET['action']) ){
 
     // Little hack to fix the pagination links
     $_SERVER['REQUEST_URI'] = "/tag/gallery/page/".$paged;
-    if (function_exists(wp_pagenavi)) {
+    if (function_exists('wp_pagenavi')) {
       $pagination = wp_pagenavi(  array( 'echo' => false, 'query' => $get_albums ) );
     }
     else{
@@ -65,7 +67,7 @@ if( isset($_GET['action']) ){
     }
 
     $response = array(
-              'paged' => $page,
+              'paged' => $paged,
               'title' => $title,
               'albums' => $albums,
                     'pagination' => $pagination
@@ -92,6 +94,7 @@ if( isset($_GET['action']) ){
                 'orderby'     => 'none'
               ));
     $order = 1;
+    $photos = array();
     foreach( $get_photos as $photo)
     {
       // var_dump($photo);
@@ -133,7 +136,7 @@ if( isset($_GET['action']) ){
 }
 else
 {
-  die( array('error' => true) );
+  wp_send_json( array('error' => true), 400 );
 }
 header('Content-type: application/json');
 echo json_encode($response);

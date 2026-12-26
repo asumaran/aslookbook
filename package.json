@@ -1,0 +1,7 @@
+{
+  "name": "bnw-gallery",
+  "private": true,
+  "scripts": {
+    "start": "npx -y @wp-playground/cli@3.1.72 server --port=9400 --php=8.3 --wp=latest --mount=.:/wordpress/wp-content/plugins/bnw-gallery --blueprint=dev/blueprint.json"
+  }
+}
