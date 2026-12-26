@@ -6,6 +6,13 @@ A WordPress plugin that opens the photos of a post in a gallery over the post. E
 
 ![A photo with two products pinned on it, open over a post](docs/gallery.png)
 
+<p align="center">
+  <a href="docs/editor.png"><img src="docs/editor.png" width="360" alt="A photo selected in the block editor, with the Products button in its toolbar"></a>
+  <a href="docs/products.png"><img src="docs/products.png" width="360" alt="Editing the products pinned on a photo"></a>
+  <br>
+  <sub>Select a photo in the block editor, click Products and pin them on the picture.</sub>
+</p>
+
 ## Features
 
 - The gallery opens over the post. The URL changes with each photo, so the back button works and links can be shared.
@@ -32,8 +39,6 @@ WordPress 6.0 and PHP 7.4, or newer.
 To pin products in the block editor, select a photo of the gallery and click "Products" in its toolbar. In the classic editor, use the "Gallery products" box below the content. Click on the photo where the product is and fill in the fields. Drag a mark to move it.
 
 Products are saved as you edit them. They belong to the photo, so they appear in every gallery that uses it.
-
-![Editing the products of a photo in the block editor](docs/admin.png)
 
 The gallery shows the photos of the galleries in the post, in the same order. A post without galleries shows the images uploaded to it. Photos of drafts, private posts and password-protected posts stay hidden.
 
