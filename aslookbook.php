@@ -3,7 +3,7 @@
  * Plugin Name: aslookbook
  * Plugin URI: https://github.com/asumaran/bnw-gallery
  * Description: Shoppable photo galleries. Photos open over the post, each with its own URL and products pinned on the picture.
- * Version: 0.4.1
+ * Version: 0.4.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Alfredo Sumaran

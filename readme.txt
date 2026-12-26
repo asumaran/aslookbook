@@ -4,7 +4,7 @@ Tags: gallery, lookbook, shoppable, photos, hotspots
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -46,6 +46,9 @@ It uses its own page for the archive of the "gallery" tag, for the albums and fo
 No. Each product links to the store you choose.
 
 == Changelog ==
+
+= 0.4.2 =
+* Sanitize each product field as it is read.
 
 = 0.4.1 =
 * Use the WordPress template syntax.

@@ -69,7 +69,23 @@ function glry_tags_save( $post_id ) {
     return;
   }
 
-  $tags = isset( $_POST['glry_tags'] ) && is_array( $_POST['glry_tags'] ) ? wp_unslash( $_POST['glry_tags'] ) : array();
+  // One list per field, all with the same keys. Links have their own function
+  // because sanitize_text_field() removes the encoded characters of a URL.
+  $fields = array(
+    'glry_tag_title'     => isset( $_POST['glry_tag_title'] ) ? map_deep( wp_unslash( $_POST['glry_tag_title'] ), 'sanitize_text_field' ) : array(),
+    'glry_tag_price'     => isset( $_POST['glry_tag_price'] ) ? map_deep( wp_unslash( $_POST['glry_tag_price'] ), 'sanitize_text_field' ) : array(),
+    'glry_tag_via'       => isset( $_POST['glry_tag_via'] ) ? map_deep( wp_unslash( $_POST['glry_tag_via'] ), 'sanitize_text_field' ) : array(),
+    'glry_tag_link'      => isset( $_POST['glry_tag_link'] ) ? map_deep( wp_unslash( $_POST['glry_tag_link'] ), 'esc_url_raw' ) : array(),
+    'glry_tag_mark_posx' => isset( $_POST['glry_tag_mark_posx'] ) ? map_deep( wp_unslash( $_POST['glry_tag_mark_posx'] ), 'sanitize_text_field' ) : array(),
+    'glry_tag_mark_posy' => isset( $_POST['glry_tag_mark_posy'] ) ? map_deep( wp_unslash( $_POST['glry_tag_mark_posy'] ), 'sanitize_text_field' ) : array(),
+  );
+  $tags = array();
+  foreach ( $fields as $name => $values ) {
+    foreach ( (array) $values as $index => $value ) {
+      $tags[ $index ][ $name ] = $value;
+    }
+  }
+
   delete_post_meta( $post_id, 'glry_tag' );
   foreach ( array_filter( array_map( 'glry_tags_sanitize', $tags ) ) as $tag ) {
     add_post_meta( $post_id, 'glry_tag', wp_slash( $tag ) );

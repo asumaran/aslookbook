@@ -47,6 +47,10 @@ Log in at `/wp-admin/` with `admin` and `password`. Every start creates the site
 
 ## Changelog
 
+### 0.4.2
+
+- Sanitize each product field as it is read
+
 ### 0.4.1
 
 - Use the WordPress template syntax

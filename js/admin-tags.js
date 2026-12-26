@@ -14,7 +14,7 @@
   function input(index, name, value, type) {
     var node = document.createElement('input');
     node.type = type;
-    node.name = 'glry_tags[' + index + '][glry_tag_' + name + ']';
+    node.name = 'glry_tag_' + name + '[' + index + ']';
     node.value = value === undefined ? '' : value;
     return node;
   }
