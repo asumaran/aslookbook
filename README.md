@@ -1,0 +1,75 @@
+# BnW Gallery
+
+A WordPress plugin that opens the photos of a post in a gallery over the post. Each photo has its own URL, and you can pin products on it with a price and a link to the store.
+
+**[Try the demo in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/asumaran/bnw-gallery/master/dev/demo.json)**. It runs a full WordPress with [WordPress Playground](https://wordpress.org/playground/), already logged in as admin. Nothing to install, and closing the tab deletes it.
+
+![A photo with two products pinned on it, open over a post](docs/gallery.png)
+
+## Features
+
+- The gallery opens over the post. The URL changes with each photo, so the back button works and links can be shared.
+- Opening a shared photo URL shows that photo on its own page, with links to the post and the whole album.
+- Products have a title, price, store and link. You place them by clicking on the photo in the admin.
+- A page lists every post with a gallery.
+- Works with any permalink structure and on phones.
+
+## Requirements
+
+WordPress 6.0 and PHP 7.4, or newer.
+
+## Installation
+
+1. Download `bnw-gallery.zip` from the [latest release](https://github.com/asumaran/bnw-gallery/releases/latest).
+2. In WordPress, go to Plugins > Add New > Upload Plugin, choose the file and activate it.
+
+## Usage
+
+1. Create a post, upload the photos from it and insert them as a gallery whose images link to the attachment page.
+2. Add the tag `Gallery` to the post. This adds the Launch Gallery button after the content and lists the post in `/tag/gallery/`.
+
+To pin products, open a photo from the Media Library, click "Edit more details" and find the "Gallery products" box. Click on the photo where the product is, fill in the fields and update.
+
+![Gallery products box in the admin](docs/admin.png)
+
+The plugin only shows photos uploaded to a published post. Photos of drafts, private posts and password-protected posts stay hidden.
+
+## Development
+
+You need Node.js. PHP, MySQL and Docker are not required.
+
+```sh
+npm start      # WordPress with demo galleries on http://127.0.0.1:9400/tag/gallery/
+npm run build  # bnw-gallery.zip from the last commit
+```
+
+Log in at `/wp-admin/` with `admin` and `password`. Every start creates the site again, so changes made in it are lost.
+
+## Changelog
+
+### 0.3.0
+
+- Open the photos over the post, with one URL per photo
+- Pin products on the photos
+- Add the Launch Gallery button
+- Support any permalink structure
+- Support phones
+- Show loading and error messages
+- Stop showing photos of drafts, private posts and password-protected posts
+- List only posts tagged Gallery
+- Replace `api.php` with REST API routes
+- Use the jQuery, Underscore and Backbone included in WordPress
+- WP-PageNavi is no longer needed
+- Require WordPress 6.0 and PHP 7.4
+
+### 0.2
+
+- Compatible with the latest version of WordPress
+
+### 0.1
+
+- First release
+
+## License
+
+[GPLv3](licence.html). Created by [@asumaran](https://github.com/asumaran), originally at [Bell & Whistle](https://github.com/BellandWhistle).

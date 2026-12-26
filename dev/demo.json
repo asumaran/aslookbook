@@ -1,0 +1,22 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": { "title": "BnW Gallery demo", "author": "asumaran" },
+  "landingPage": "/uncategorized/demo-album-1.html",
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/asumaran/bnw-gallery",
+        "ref": "master",
+        "refType": "branch"
+      },
+      "options": { "activate": false, "targetFolderName": "bnw-gallery" }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/plugins/bnw-gallery/dev/seed.php';"
+    }
+  ]
+}

@@ -4,12 +4,13 @@
  * of the attachment, with its position stored as a percentage of the image.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 add_action( 'add_meta_boxes_attachment', 'glry_tags_add_meta_box' );
 add_action( 'admin_enqueue_scripts', 'glry_tags_admin_assets' );
 add_action( 'edit_attachment', 'glry_tags_save' );
 
-function glry_tags_sanitize( $tag )
-{
+function glry_tags_sanitize( $tag ) {
   if ( ! is_array( $tag ) ) {
     return null;
   }
@@ -29,30 +30,26 @@ function glry_tags_sanitize( $tag )
   return '' === $clean['glry_tag_title'] ? null : $clean;
 }
 
-function glry_get_tags( $attachment_id )
-{
+function glry_get_tags( $attachment_id ) {
   return array_values( array_filter( array_map( 'glry_tags_sanitize', get_post_meta( $attachment_id, 'glry_tag' ) ) ) );
 }
 
-function glry_tags_add_meta_box( $post )
-{
+function glry_tags_add_meta_box( $post ) {
   if ( wp_attachment_is_image( $post->ID ) ) {
     add_meta_box( 'glry_tags', 'Gallery products', 'glry_tags_meta_box', null, 'normal', 'high' );
   }
 }
 
-function glry_tags_admin_assets()
-{
+function glry_tags_admin_assets() {
   $screen = get_current_screen();
   if ( ! $screen || 'attachment' !== $screen->id ) {
     return;
   }
-  wp_enqueue_style( 'glry_tags', glry_plugin_url( 'css/tags.css' ), array(), glry_asset_version( 'css/tags.css' ) );
-  wp_enqueue_script( 'glry_admin_tags', glry_plugin_url( 'js/admin-tags.js' ), array(), glry_asset_version( 'js/admin-tags.js' ), true );
+  glry_enqueue_style( 'glry_photo', 'css/photo.css' );
+  glry_enqueue_script( 'glry_admin_tags', 'js/admin-tags.js' );
 }
 
-function glry_tags_meta_box( $post )
-{
+function glry_tags_meta_box( $post ) {
   wp_nonce_field( 'glry_tags_save', 'glry_tags_nonce' );
   $image = wp_get_attachment_image_src( $post->ID, 'large' );
   ?>
@@ -64,9 +61,8 @@ function glry_tags_meta_box( $post )
   <?php
 }
 
-function glry_tags_save( $post_id )
-{
-  if ( ! isset( $_POST['glry_tags_nonce'] ) || ! wp_verify_nonce( $_POST['glry_tags_nonce'], 'glry_tags_save' ) ) {
+function glry_tags_save( $post_id ) {
+  if ( ! isset( $_POST['glry_tags_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['glry_tags_nonce'] ), 'glry_tags_save' ) ) {
     return;
   }
   if ( ! current_user_can( 'edit_post', $post_id ) ) {

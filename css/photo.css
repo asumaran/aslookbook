@@ -1,10 +1,11 @@
-.glry_marked { position: relative; display: inline-block; line-height: 0; max-width: 100%; }
+.glry_marked { position: relative; isolation: isolate; display: inline-block; line-height: 0; max-width: 100%; }
 .glry_marked img { max-width: 100%; height: auto; }
 .glry_mark { position: absolute; width: 0; height: 0; line-height: 16px; text-align: left; }
 .glry_marked .glry_mark_button {
   position: absolute;
   top: -12px;
   left: -12px;
+  z-index: 2; /* An open product never covers the other marks. */
   box-sizing: border-box;
   width: 24px;
   height: 24px;
@@ -17,13 +18,14 @@
 }
 .glry_marked .glry_mark_button:hover,
 .glry_marked .glry_mark_button:focus { background: #c0392b; }
-.glry_mark:hover, .glry_mark:focus-within { z-index: 1; }
 .glry_marked .glry_mark_tip {
   position: absolute;
   top: 10px;
   left: -12px;
+  z-index: 1;
   visibility: hidden;
-  width: 180px;
+  box-sizing: border-box;
+  width: 170px;
   padding: 10px 12px;
   background: #fff;
   color: #333;
@@ -33,12 +35,16 @@
 }
 .glry_mark.is-right .glry_mark_tip { left: auto; right: -12px; }
 .glry_mark.is-bottom .glry_mark_tip { top: auto; bottom: 10px; }
-.glry_mark:hover .glry_mark_tip, .glry_mark:focus-within .glry_mark_tip { visibility: visible; }
+.glry_mark:hover .glry_mark_tip, .glry_mark:focus-within .glry_mark_tip, .glry_mark.is-open .glry_mark_tip { visibility: visible; }
 .glry_tag_title, .glry_tag_price, .glry_tag_via { display: block; }
 .glry_tag_title, .glry_tag_price { font-weight: bold; }
 .glry_tag_via { color: #757575; }
 .glry_tag_list { margin-top: 20px; }
 .glry_tag_list .glry_tag_item { display: block; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #ededed; color: #757575; text-decoration: none; }
+
+.glry_marked.is-loading { min-width: 200px; min-height: 200px; }
+.glry_marked.is-loading img, .glry_marked.is-loading .glry_mark { visibility: hidden; }
+.glry_status { position: absolute; top: 90px; left: 0; right: 0; color: #757575; line-height: 20px; text-align: center; }
 
 .glry_launch_wrap { margin: 24px 0; }
 .glry_launch { display: inline-block; padding: 12px 20px; background: #222; color: #fff; text-decoration: none; }

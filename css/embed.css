@@ -63,4 +63,5 @@ html:has(.glry_embed[open]) { overflow: hidden; }
   .glry_embed { padding: 20px; }
   .glry_embed_body { flex-direction: column; gap: 15px; }
   .glry_embed_sidebar { flex-basis: auto; }
+  .glry_embed_photo { order: -1; }
 }

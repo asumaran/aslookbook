@@ -3,34 +3,17 @@
   'use strict';
 
   var config = window.GLRY_embed;
-  if (!config || !window.fetch || !window.HTMLDialogElement) return;
+  if (!config || !window.HTMLDialogElement) return;
 
-  var postPath = new URL(config.post_url).pathname;
-  var album = null;
+  var album = config.album;
   var current = -1;
   var dialog = null;
   var els = {};
 
-  var request = fetch(config.api_url)
-    .then(function (response) {
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return response.json();
-    })
-    .then(function (data) {
-      album = data;
-      return data;
-    });
-  // Handled per click: a failed request falls back to the regular photo page.
-  request.catch(function () {});
-
-  function pathOf(url) {
-    return new URL(url, location.href).pathname.replace(/\/$/, '');
-  }
-
   function indexOfUrl(url) {
-    var path = pathOf(url);
+    var key = GLRY_photo.key(url);
     return album.photos.findIndex(function (photo) {
-      return pathOf(photo.permalink) === path;
+      return GLRY_photo.key(photo.permalink) === key;
     });
   }
 
@@ -57,7 +40,7 @@
           '<div data-el="description"></div>' +
           '<div class="glry_tag_list" data-el="tags"></div>' +
         '</div>' +
-        '<div class="glry_embed_photo"><span class="glry_marked" data-el="photo"><img data-el="image" alt=""></span></div>' +
+        '<div class="glry_embed_photo"><span class="glry_marked" data-el="photo"><img alt=""></span></div>' +
       '</div>';
     dialog.querySelectorAll('[data-el]').forEach(function (el) {
       els[el.dataset.el] = el;
@@ -88,10 +71,9 @@
     var photo = album.photos[index];
     if (!dialog) build();
     current = index;
-    els.image.src = photo.full_src;
+    GLRY_photo.render(els.photo, els.tags, photo);
     els.info.textContent = (index + 1) + ' of ' + album.photos.length;
     els.description.innerHTML = photo.description;
-    window.GLRY_tags.render(els.photo, els.tags, photo.tags);
     els.prev.disabled = index === 0;
     els.next.disabled = index === album.photos.length - 1;
     if (!dialog.open) dialog.showModal();
@@ -104,7 +86,7 @@
   }
 
   function close() {
-    history.pushState(null, '', config.post_url);
+    history.pushState(null, '', album.post_url);
     dialog.close();
   }
 
@@ -112,21 +94,13 @@
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var link = e.target.closest('a[href]');
     if (!link || link.target === '_blank' || link.origin !== location.origin) return;
-    var launch = link.classList.contains('glry_launch');
-    if (!launch && link.pathname.indexOf(postPath + '/attachment/') !== 0) return;
-
+    var index = link.classList.contains('glry_launch') ? 0 : indexOfUrl(link.href);
+    if (index < 0) return;
     e.preventDefault();
-    request.then(function () {
-      var index = launch && album.photos.length ? 0 : indexOfUrl(link.href);
-      if (index < 0) throw new Error('Photo not in album');
-      go(index);
-    }).catch(function () {
-      location.href = link.href;
-    });
+    go(index);
   });
 
   window.addEventListener('popstate', function () {
-    if (!album) return;
     var index = indexOfUrl(location.href);
     if (index >= 0) show(index);
     else if (dialog && dialog.open) dialog.close();

@@ -1,255 +1,123 @@
-window.GLRYAPP = {
-    current_url: null,
-    start: function () {
-        var workspace = new Workspace();
-        Backbone.history.start({
-            pushState: true
-        });
+/* Gallery pages: list of galleries, album and photo, without reloading between them. */
+jQuery(function ($) {
+  'use strict';
+
+  var $base = $('#gallery_base');
+  // What each known URL shows. Any other URL is left to the server.
+  var routes = {};
+  var albums = {};
+  var galleries = {};
+  var current = null;
+
+  var Album = Backbone.Model.extend({
+    url: function () { return GLRY_data.albums_api + this.id; }
+  });
+  var Gallery = Backbone.Model.extend({
+    url: function () {
+      var url = new URL(GLRY_data.galleries_api);
+      url.searchParams.set('paged', this.get('paged'));
+      return url.href;
     }
-};
-$(document).ready(function () {
-    /* Modelos */
-    var GalleryModel = Backbone.Model.extend({
-        'urlRoot': GLRY_data.base_dir + 'api.php?action=get_gallery',
-        parse: function (data) {
-            return data;
-        }
+  });
+
+  var BaseView = Backbone.View.extend({
+    render: function () {
+      this.$el.html(_.template($('#' + this.template).html())(this.data()));
+      return this;
+    },
+    data: function () { return this.model.toJSON(); }
+  });
+  var GalleryView = BaseView.extend({ template: 'GalleryView' });
+  var AlbumView = BaseView.extend({ template: 'AlbumView' });
+  var PhotoView = BaseView.extend({
+    template: 'PhotoView',
+    initialize: function (options) { this.photoId = options.photoId; },
+    data: function () {
+      var album = this.model.toJSON();
+      var index = _.findIndex(album.photos, { id: this.photoId });
+      return _.extend(album, {
+        photo: album.photos[index],
+        previous: album.photos[index - 1],
+        next: album.photos[index + 1],
+        position: index + 1,
+        total: album.photos.length
+      });
+    },
+    render: function () {
+      BaseView.prototype.render.call(this);
+      GLRY_photo.render(this.$('.glry_marked')[0], this.$('.glry_tag_list')[0], this.data().photo);
+      return this;
+    }
+  });
+
+  function rememberAlbum(album) {
+    albums[album.id] = album;
+    routes[GLRY_photo.key(album.get('album_url'))] = { type: 'album', album: album.id };
+    album.get('photos').forEach(function (photo) {
+      routes[GLRY_photo.key(photo.permalink)] = { type: 'photo', album: album.id, photo: photo.id };
     });
-    var AlbumModel = Backbone.Model.extend({
-        'urlRoot': GLRY_data.base_dir + 'api.php?action=get_album',
-        initialize: function () {}
+  }
+
+  function rememberGallery(gallery) {
+    galleries[gallery.get('paged')] = gallery;
+    gallery.get('pages').forEach(function (url, index) {
+      routes[GLRY_photo.key(url)] = { type: 'gallery', paged: index + 1 };
     });
-    var GalleryCollection = Backbone.Collection.extend({
-        url: GLRY_data.base_dir + 'api.php?action=get_gallery',
-        model : GalleryModel,
-        initialize: function () {},
-        parse: function (response) {
-            return response.albums
-        }
+    gallery.get('albums').forEach(function (album) {
+      routes[GLRY_photo.key(album.permalink)] = { type: 'album', album: album.id };
     });
-    var PhotoCollection = Backbone.Collection.extend({
-        next: function (model) {
-            var i = this.indexOf(model);
-            if (typeof i == 'undefined' || undefined === i || i < 0) return false;
-            return this.at(i + 1);
-        },
-        prev: function (model) {
-            var i = this.indexOf(model);
-            // if ( typeof i == 'undefined' || undefined === i || i < 1) return false;
-            return this.at(i - 1);
-        }
+  }
+
+  function draw(view) {
+    var element = $('<div>');
+    if (view.type === 'gallery') new GalleryView({ el: element, model: galleries[view.paged] }).render();
+    else if (view.type === 'album') new AlbumView({ el: element, model: albums[view.album] }).render();
+    else new PhotoView({ el: element, model: albums[view.album], photoId: view.photo }).render();
+    $base.empty().append(element);
+  }
+
+  function show(view) {
+    var isGallery = view.type === 'gallery';
+    var model = isGallery ? galleries[view.paged] : albums[view.album];
+
+    current = view;
+    if (model) return draw(view);
+
+    $base.html('<p class="glry_message" role="status">Loading…</p>');
+    model = isGallery ? new Gallery({ paged: view.paged }) : new Album({ id: view.album });
+    model.fetch({
+      success: function () {
+        if (isGallery) rememberGallery(model);
+        else rememberAlbum(model);
+        // The visitor may have moved on while this was loading.
+        if (current === view) draw(view);
+      },
+      error: function () {
+        if (current !== view) return;
+        $base.html('<p class="glry_message" role="alert">The gallery could not be loaded. <a href="">Try again</a></p>');
+      }
     });
-    /* Vistas */
-    var GalleryView = Backbone.View.extend({
-        el: '#gallery_base',
-        model: GalleryModel,
-        // collection : GalleryCollection,
-        events: {
-            "click .wp-pagenavi a": 'goto',
-            "click .album_item a": 'goto'
-        },
-        initialize: function () {
-            _.bindAll(this, 'render');
-            // Vista anidada. Lista de albums
-            this.AlbumItemView = new AlbumItemView({
-                'collection': this.model.get('albums')
-            });
-        },
-        render: function () {
-            this.$el.html(_.template($('#GalleryView').html())); // pero si no se le pasa data no es innecesario el _.template?
-            this.$el.find('.pagination_container').html(this.model.get('pagination'));
-            // Album List
-            this.$el.find('.thumb_list_container').append(this.AlbumItemView.$el);
-            this.AlbumItemView.render();
-            $('#unique_view').attr('class', 'gallery');
-            this.collection = new GalleryCollection(this.model.get('albums'));
-            this.delegateEvents();
-        },
-        goto: function (e) {
-            var target = e.currentTarget;
-            var href = $(target).attr('href').slice(GLRY_data.glry_base_url.length);
-            Backbone.history.navigate(href, true);
-            e.preventDefault();
-        }
-    });
-    var AlbumItemView = Backbone.View.extend({
-        tagName: 'ul',
-        attributes: {
-            'class': 'thumb_list'
-        },
-        // collection: AlbumItemCollection,
-        AlbumItemViewTemplate: _.template($('#AlbumItemView').html()),
-        initialize: function () {},
-        render: function () {
-            var self = this;
-            _.each(this.collection, function (item) {
-                self.$el.append(self.AlbumItemViewTemplate(item));
-            });
-            this.delegateEvents();
-        }
-    });
-    // Vista general de album
-    var AlbumView = Backbone.View.extend({
-        el: '#gallery_base',
-        model: AlbumModel,
-        events: {
-            'click .navigate': 'goto',
-            'click .photo_item a': 'goto',
-            'click .back_to_slidehow': 'goto'
-        },
-        initialize: function () {
-            this.PhotoItemView = new PhotoItemView({
-                'collection': this.model.get('photos')
-            });
-        },
-        render: function () {
-            var data = {
-                'album_title' : this.model.get('album_title'),
-                'album_url' : this.model.get('album_url'),
-                'post_url' : this.model.get('post_url')
-            };
-            this.$el.html(_.template($('#AlbumView').html(), data));
-            this.$el.find('.thumb_list_container').append(this.PhotoItemView.$el);
-            this.PhotoItemView.render();
-            $('#unique_view').attr('class', 'album');
-            this.delegateEvents();
-        },
-        goto: function (e) {
-            e.preventDefault();
-            var target = e.currentTarget;
-            var href = $(target).attr('href').slice(GLRY_data.glry_base_url.length);
-            Backbone.history.navigate(href, true);
-        }
-    });
-    var PhotoItemView = Backbone.View.extend({
-        tagName: 'ul',
-        attributes: {
-            'class': 'thumb_list'
-        },
-        PhotoListViewTemplate: _.template($('#PhotoItemView').html()),
-        render: function () {
-            var self = this;
-            _.each(this.collection, function (item) {
-                self.$el.append(self.PhotoListViewTemplate(item));
-            });
-            this.delegateEvents();
-        },
-        goto: function (e) {
-            e.preventDefault();
-            var target = e.currentTarget;
-            var href = $(target).attr('href').slice(GLRY_data.glry_base_url.length);
-            Backbone.history.navigate(href, true);
-        }
-    });
-    var PhotoView = Backbone.View.extend({
-        el: '#gallery_base',
-        events: {
-            'click .main_navigation a': 'goto',
-            'click .view_thumbnails': 'goto',
-            'click .navigate': 'goto'
-        },
-        initialize: function () {
-            var self = this;
-            _.bindAll(this, 'render');
-        },
-        detach: function () {
-            $(this.el).unbind();
-        },
-        render: function () {
-            var data = $.extend(true, {}, this.model, this.options.pagedata);
-            this.detach();
-            this.$el.empty();
-            this.$el.html(_.template($('#PhotoView').html(), data));
-            GLRY_tags.render(this.$('.glry_marked')[0], this.$('.glry_tag_list')[0], data.tags);
-            $('#unique_view').attr('class', 'photo');
-            this.delegateEvents();
-        },
-        goto: function (e) {
-            e.preventDefault();
-            var target = e.currentTarget,
-                href = $(target).attr('href').slice(GLRY_data.glry_base_url.length);
-            Backbone.history.navigate(href, true);
-            return false;
-        }
-    });
-    window.Workspace = Backbone.Router.extend({
-        gallerymodel: null,
-        albummodel: null,
-        routes: {
-            '*path/gallery': 'gallery',
-            '*path/gallery/': 'gallery',
-            '*path/gallery/page/:num': 'gallery',
-            '*path/:postname.html/album': 'album',
-            '*path/:postname.html/attachment/:postname': 'photo'
-        },
-        initialize: function () {
-            _.bindAll(this, 'gallery', 'album', 'photo');
-        },
-        gallery: function (isGallery, whatPage) {
-            var self = this;
-            this.gallerymodel = new GalleryModel();
-            this.gallerymodel.fetch({
-                data: $.param({
-                    'paged': whatPage
-                })
-            }).complete(function () {
-                self.galleryview = new GalleryView({
-                    model: self.gallerymodel
-                });
-                self.galleryview.render();
-            });
-        },
-        album: function (x, albumname) {
-            var self = this;
-            this.albummodel = new AlbumModel();
-            this.albummodel.fetch({
-                data: $.param({
-                    'albumname': albumname
-                })
-            }).complete(function () {
-                self.albumview = new AlbumView({
-                    model: self.albummodel
-                });
-                self.albumview.render();
-            });
-        },
-        photo: function (a, albumname, photoname) {
-            self = this;
-            if (this.albummodel) {
-                this.photocollection = new PhotoCollection(this.albummodel.get('photos'));
-                this.current_photo = this.photocollection.where({
-                    'photoname': photoname
-                })[0];
-                this.next_photo = this.photocollection.next(this.current_photo);
-                this.prev_photo = this.photocollection.prev(this.current_photo);
-                this.next_photo_url = this.next_photo ? this.next_photo.get('permalink') : '';
-                this.prev_photo_url = this.prev_photo ? this.prev_photo.get('permalink') : '';
-                this.photomodel = _.first(_.where(this.albummodel.get('photos'), {
-                    'photoname': photoname
-                }));
-                this.photoview = new PhotoView({
-                    'model': self.photomodel,
-                    'pagedata': {
-                        'post_url': this.albummodel.get('post_url'),
-                        'prev_photo_url': this.prev_photo_url,
-                        'next_photo_url': this.next_photo_url,
-                        'album_title': this.albummodel.get('album_title'),
-                        'album_url': this.albummodel.get('album_url'),
-                        'total_photos': this.albummodel.get('total_photos')
-                    }
-                });
-                this.photoview.render();
-            } else {
-                this.albummodel = new AlbumModel();
-                this.albummodel.fetch({
-                    data: $.param({
-                        'albumname': albumname
-                    })
-                }).complete(function () {
-                    self.photo(a, albumname, photoname);
-                });
-            }
-        }
-    });
-    GLRYAPP.start();
+  }
+
+  $base.on('click', 'a', function (e) {
+    if (e.isDefaultPrevented() || e.which > 1 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var view = $(this).attr('href') && this.target !== '_blank' && routes[GLRY_photo.key(this.href)];
+    if (!view) return;
+    e.preventDefault();
+    history.pushState(null, '', this.href);
+    show(view);
+    if (view.type !== 'photo') window.scrollTo(0, 0);
+  });
+
+  window.addEventListener('popstate', function () {
+    var view = routes[GLRY_photo.key(location.href)];
+    if (view) show(view);
+    else location.reload();
+  });
+
+  routes[GLRY_photo.key(GLRY_data.galleries_url)] = { type: 'gallery', paged: 1 };
+  if (GLRY_data.view.type === 'gallery') rememberGallery(new Gallery(GLRY_data.data));
+  else rememberAlbum(new Album(GLRY_data.data));
+  routes[GLRY_photo.key(location.href)] = GLRY_data.view;
+  show(GLRY_data.view);
 });

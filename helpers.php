@@ -1,89 +1,81 @@
 <?php
+defined( 'ABSPATH' ) || exit;
 
-
-// URL de plugin
-function glry_plugin_url($path_file)
-{
-  return plugins_url($path_file, __FILE__);
+function glry_plugin_url( $path ) {
+  return plugins_url( $path, __FILE__ );
 }
 
-
-// Changes with the file, so browsers never keep an old copy
-function glry_asset_version($path_file)
-{
-  return filemtime( dirname( __FILE__ ) . '/' . $path_file );
+// Changes with the file, so browsers never keep an old copy.
+function glry_asset_version( $path ) {
+  return (string) filemtime( __DIR__ . '/' . $path );
 }
 
+function glry_enqueue_style( $handle, $path ) {
+  wp_enqueue_style( $handle, glry_plugin_url( $path ), array(), glry_asset_version( $path ) );
+}
 
-// Retorna solo la url del attachment
-function glry_adjacent_image_link($prev = true) {
+function glry_enqueue_script( $handle, $path, $dependencies = array() ) {
+  wp_enqueue_script( $handle, glry_plugin_url( $path ), $dependencies, glry_asset_version( $path ), true );
+}
 
-  global $post;
-  $post = get_post($post);
+function glry_add_script_data( $handle, $name, $data ) {
+  wp_add_inline_script( $handle, 'var ' . $name . ' = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+}
 
-  $attachments = array_values(get_children( array('post_parent' => $post->post_parent,
-    'post_status' => 'inherit',
-    'post_type' => 'attachment',
-    'post_mime_type' => 'image',
-    'order' => 'DESC',
-    'orderby' => 'menu_order ID') ));
+/**
+ * Drafts, private posts and posts whose password was not entered are never shown.
+ */
+function glry_can_view_album( $post ) {
+  return $post instanceof WP_Post
+    && 'post' === $post->post_type
+    && is_post_publicly_viewable( $post )
+    && ! post_password_required( $post );
+}
 
-  // var_dump($attachments);
+// An image attached to a post that visitors can see.
+function glry_is_photo( $post ) {
+  return $post instanceof WP_Post
+    && 'attachment' === $post->post_type
+    && $post->post_parent
+    && wp_attachment_is_image( $post->ID )
+    && glry_can_view_album( get_post( $post->post_parent ) );
+}
 
-  $total = count($attachments);
+// Same order as the [gallery] shortcode.
+function glry_get_photos( $post_id ) {
+  return get_posts(
+    array(
+      'post_parent'    => $post_id,
+      'post_type'      => 'attachment',
+      'post_status'    => 'inherit',
+      'post_mime_type' => 'image',
+      'orderby'        => array(
+        'menu_order' => 'ASC',
+        'ID'         => 'ASC',
+      ),
+      'numberposts'    => -1,
+    )
+  );
+}
 
-  foreach ( $attachments as $k => $attachment )
-    if ( $attachment->ID == $post->ID )
-      break;
-
-
-  // var_dump($attachment->ID, $post->ID, $k);
-  $actual = $k + 1;
-  $k = $prev ? $k - 1 : $k + 1;
-  if ( isset($attachments[$k]) )
-  {
-    // echo wp_get_attachment_link($attachments[$k]->ID, $size, true, false, $text);
-    // function wp_get_attachment_link( $id = 0, $size = 'thumbnail', $permalink = false, $icon = false, $text = false ) {
-
-    // $id = intval( $attachments[$k]->ID);
-    // $_post = get_post( $id );
-
-    // if ( empty( $_post ) || ( 'attachment' != $_post->post_type ) || ! $url = wp_get_attachment_url( $_post->ID ) )
-    //  return __( 'Missing Attachment' );
-
-    // $url = get_attachment_link( $_post->ID );
-
-    // var_dump($url);
-
-    $id = intval( $attachments[$k]->ID );
-    $_post = get_post( $id );
-
-    if ( empty( $_post ) || ( 'attachment' != $_post->post_type ) || ! $url = wp_get_attachment_url( $_post->ID ) )
-      return __( 'Missing Attachment' );
-
-    //if ( $permalink )
-      $url = get_attachment_link( $_post->ID );
-
-    //$post_title = esc_attr( $_post->post_title );
-
-    //if ( $text )
-      //$link_text = $text;
-    //elseif ( $size && 'none' != $size )
-      //$link_text = wp_get_attachment_image( $id, $size, $icon );
-    //else
-      //$link_text = '';
-
-    //if ( trim( $link_text ) == '' )
-      //$link_text = $_post->post_title;
-
-    return array($url, $actual, $total);
+function glry_album_url( $post ) {
+  $permalink = get_permalink( $post );
+  if ( ! get_option( 'permalink_structure' ) ) {
+    return add_query_arg( 'album', '1', $permalink );
   }
-  return array(NULL, $actual, $total);
+  return user_trailingslashit( trailingslashit( $permalink ) . 'album' );
 }
 
-function _dump($var) {
-  echo '<pre>';
-  print_r($var);
-  echo '</pre>';
-  die();
+function glry_galleries_url( $paged = 1 ) {
+  $url = get_term_link( 'gallery', 'post_tag' );
+  if ( is_wp_error( $url ) ) {
+    return home_url( '/' );
+  }
+  if ( $paged < 2 ) {
+    return $url;
+  }
+  if ( ! get_option( 'permalink_structure' ) ) {
+    return add_query_arg( 'paged', $paged, $url );
+  }
+  return user_trailingslashit( trailingslashit( $url ) . 'page/' . $paged, 'paged' );
 }

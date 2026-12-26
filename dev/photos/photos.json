@@ -1,0 +1,310 @@
+[
+  {
+    "file": "coffee-tables.jpg",
+    "title": "Coffee tables",
+    "description": "Two wooden coffee tables in front of a red sofa.",
+    "products": [
+      {
+        "title": "Round Coffee Table",
+        "price": "$180",
+        "x": 42,
+        "y": 53
+      },
+      {
+        "title": "Side Table",
+        "price": "$90",
+        "x": 79,
+        "y": 46
+      },
+      {
+        "title": "Patterned Cushion",
+        "price": "$35",
+        "x": 54,
+        "y": 25
+      }
+    ]
+  },
+  {
+    "file": "leather-armchair.jpg",
+    "title": "Leather armchair",
+    "description": "A leather armchair with a view of the city.",
+    "products": [
+      {
+        "title": "Leather Armchair",
+        "price": "$640",
+        "x": 42,
+        "y": 75
+      },
+      {
+        "title": "Pedestal Table",
+        "price": "$210",
+        "x": 76,
+        "y": 68
+      }
+    ]
+  },
+  {
+    "file": "loft-living-room.jpg",
+    "title": "Loft living room",
+    "description": "A bright loft with a sofa on each side.",
+    "products": [
+      {
+        "title": "Tufted Sofa",
+        "price": "$1,200",
+        "x": 30,
+        "y": 76
+      },
+      {
+        "title": "Slatted Bench",
+        "price": "$260",
+        "x": 51,
+        "y": 78
+      },
+      {
+        "title": "Geometric Rug",
+        "price": "$320",
+        "x": 58,
+        "y": 93
+      }
+    ]
+  },
+  {
+    "file": "desk-lamp.jpg",
+    "title": "Desk lamp",
+    "description": "A lamp and a succulent on a desk.",
+    "products": [
+      {
+        "title": "Gooseneck Lamp",
+        "price": "$75",
+        "x": 60,
+        "y": 27
+      },
+      {
+        "title": "Potted Succulent",
+        "price": "$15",
+        "x": 71,
+        "y": 78
+      }
+    ]
+  },
+  {
+    "file": "bedroom.jpg",
+    "title": "Bedroom",
+    "description": "A bedroom with plants and a dark blue rug.",
+    "products": [
+      {
+        "title": "Tripod Floor Lamp",
+        "price": "$130",
+        "x": 30,
+        "y": 47
+      },
+      {
+        "title": "Glass Pendant Lamp",
+        "price": "$160",
+        "x": 66,
+        "y": 26
+      },
+      {
+        "title": "Mesh Chair",
+        "price": "$110",
+        "x": 54,
+        "y": 86
+      }
+    ]
+  },
+  {
+    "file": "workspace.jpg",
+    "title": "Workspace",
+    "description": "A desk by the window with everything in its place.",
+    "products": [
+      {
+        "title": "Wooden Desk Shelf",
+        "price": "$150",
+        "x": 34,
+        "y": 77
+      },
+      {
+        "title": "Accordion Wall Lamp",
+        "price": "$95",
+        "x": 10,
+        "y": 51
+      },
+      {
+        "title": "Desk Chair",
+        "price": "$380",
+        "x": 87,
+        "y": 87
+      }
+    ]
+  },
+  {
+    "file": "cork-desk.jpg",
+    "title": "Cork desk",
+    "description": "A cork desk with a white lamp.",
+    "products": [
+      {
+        "title": "White Desk Lamp",
+        "price": "$85",
+        "x": 40,
+        "y": 34
+      },
+      {
+        "title": "Metal Plant Pot",
+        "price": "$25",
+        "x": 15,
+        "y": 82
+      }
+    ]
+  },
+  {
+    "file": "meeting-room.jpg",
+    "title": "Meeting room",
+    "description": "A meeting room with a blue sofa.",
+    "products": [
+      {
+        "title": "Blue Sofa",
+        "price": "$980",
+        "x": 12,
+        "y": 66
+      },
+      {
+        "title": "Shell Chair",
+        "price": "$140",
+        "x": 82,
+        "y": 84
+      },
+      {
+        "title": "Linear Pendant Light",
+        "price": "$240",
+        "x": 59,
+        "y": 11
+      }
+    ]
+  },
+  {
+    "file": "minimal-desk.jpg",
+    "title": "Minimal desk",
+    "description": "A black lamp on a minimal desk.",
+    "products": [
+      {
+        "title": "Adjustable Desk Lamp",
+        "price": "$120",
+        "x": 44,
+        "y": 52
+      },
+      {
+        "title": "File Holder",
+        "price": "$18",
+        "x": 92,
+        "y": 82
+      }
+    ]
+  },
+  {
+    "file": "afternoon-light.jpg",
+    "title": "Afternoon light",
+    "description": "Tulips on the table in the afternoon light.",
+    "products": [
+      {
+        "title": "Tulips",
+        "price": "$20",
+        "x": 57,
+        "y": 53
+      },
+      {
+        "title": "Swing Arm Lamp",
+        "price": "$110",
+        "x": 44,
+        "y": 14
+      },
+      {
+        "title": "Quote Cushion",
+        "price": "$30",
+        "x": 43,
+        "y": 64
+      }
+    ]
+  },
+  {
+    "file": "coffee-and-flowers.jpg",
+    "title": "Coffee and flowers",
+    "description": "Coffee and flowers by the window.",
+    "products": [
+      {
+        "title": "Metal Flower Pot",
+        "price": "$22",
+        "x": 54,
+        "y": 38
+      },
+      {
+        "title": "Cup and Saucer",
+        "price": "$16",
+        "x": 56,
+        "y": 59
+      }
+    ]
+  },
+  {
+    "file": "green-chair.jpg",
+    "title": "Green chair",
+    "description": "A green chair in a quiet corner.",
+    "products": [
+      {
+        "title": "Green Upholstered Chair",
+        "price": "$230",
+        "x": 24,
+        "y": 32
+      }
+    ]
+  },
+  {
+    "file": "home-office.jpg",
+    "title": "Home office",
+    "description": "A home office with a shelf full of plants.",
+    "products": [
+      {
+        "title": "Wooden Monitor Stand",
+        "price": "$70",
+        "x": 35,
+        "y": 75
+      },
+      {
+        "title": "Metal Shelf",
+        "price": "$190",
+        "x": 66,
+        "y": 46
+      },
+      {
+        "title": "Hanging Plant",
+        "price": "$28",
+        "x": 79,
+        "y": 28
+      }
+    ]
+  },
+  {
+    "file": "latte.jpg",
+    "title": "Latte",
+    "description": "A latte on a wooden tray.",
+    "products": []
+  },
+  {
+    "file": "blue-cup.jpg",
+    "title": "Blue cup",
+    "description": "A latte in a blue cup.",
+    "products": [
+      {
+        "title": "Blue Coffee Cup",
+        "price": "$14",
+        "x": 57,
+        "y": 59
+      },
+      {
+        "title": "Blue Tray",
+        "price": "$24",
+        "x": 63,
+        "y": 76
+      }
+    ]
+  }
+]
