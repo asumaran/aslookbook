@@ -160,6 +160,7 @@ $(document).ready(function () {
             this.detach();
             this.$el.empty();
             this.$el.html(_.template($('#PhotoView').html(), data));
+            GLRY_tags.render(this.$('.glry_marked')[0], this.$('.glry_tag_list')[0], data.tags);
             $('#unique_view').attr('class', 'photo');
             this.delegateEvents();
         },

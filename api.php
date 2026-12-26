@@ -116,7 +116,7 @@ if( isset($_GET['action']) ){
                         'photoname'   => $photo->post_name,
                         'order'     => $order++,
                         'description' => $photo->post_content,
-                        'tags'      => get_post_meta($photo->ID, 'glry_tag')
+                        'tags'      => glry_get_tags($photo->ID)
                       );
       $photos[] = $data;
 

@@ -42,6 +42,8 @@ En WordPress 6.4 o superior las páginas de adjuntos vienen desactivadas en inst
 
 ### 0.3 ###
 * Las fotos se abren sobre el post, sin salir del artículo, y la URL cambia con cada foto
+* Botón "Launch Gallery" al final de los posts con el tag "Gallery"
+* Marcas de producto sobre las fotos (título, precio, tienda y enlace), editables en la pantalla del adjunto en el admin
 * Compatible con PHP 8 (probado en 8.5)
 
 ### 0.2 ###

@@ -31,8 +31,9 @@ html:has(.glry_embed[open]) { overflow: hidden; }
   font: bold 30px/33px Helvetica, "Lucida Grande", Arial, sans-serif;
 }
 .glry_embed_links { display: flex; gap: 14px; }
-.glry_embed a,
-.glry_embed button {
+.glry_embed_links a,
+.glry_embed_links button,
+.glry_embed_nav button {
   margin: 0;
   padding: 0;
   border: 0;
@@ -43,9 +44,10 @@ html:has(.glry_embed[open]) { overflow: hidden; }
   cursor: pointer;
   transition: color .3s;
 }
-.glry_embed a:hover,
-.glry_embed button:hover { color: #222; }
-.glry_embed button:disabled { visibility: hidden; }
+.glry_embed_links a:hover,
+.glry_embed_links button:hover,
+.glry_embed_nav button:hover { color: #222; }
+.glry_embed_nav button:disabled { visibility: hidden; }
 .glry_embed_body { display: flex; gap: 30px; }
 .glry_embed_sidebar { flex: 0 0 200px; }
 .glry_embed_nav {

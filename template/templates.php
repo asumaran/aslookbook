@@ -76,9 +76,10 @@
     <div class="description">
       <%= description %>
     </div>
+    <div class="glry_tag_list"></div>
   </div>
   <div class="photo_container">
-    <img class="full_image" src="<%= full_src %>" alt="" >
+    <span class="glry_marked"><img class="full_image" src="<%= full_src %>" alt="" ></span>
   </div>
 </div>
 </script>

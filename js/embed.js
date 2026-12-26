@@ -55,8 +55,9 @@
             '<button type="button" data-el="next">Next</button>' +
           '</div>' +
           '<div data-el="description"></div>' +
+          '<div class="glry_tag_list" data-el="tags"></div>' +
         '</div>' +
-        '<div class="glry_embed_photo"><img data-el="image" alt=""></div>' +
+        '<div class="glry_embed_photo"><span class="glry_marked" data-el="photo"><img data-el="image" alt=""></span></div>' +
       '</div>';
     dialog.querySelectorAll('[data-el]').forEach(function (el) {
       els[el.dataset.el] = el;
@@ -90,6 +91,7 @@
     els.image.src = photo.full_src;
     els.info.textContent = (index + 1) + ' of ' + album.photos.length;
     els.description.innerHTML = photo.description;
+    window.GLRY_tags.render(els.photo, els.tags, photo.tags);
     els.prev.disabled = index === 0;
     els.next.disabled = index === album.photos.length - 1;
     if (!dialog.open) dialog.showModal();
@@ -110,11 +112,12 @@
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var link = e.target.closest('a[href]');
     if (!link || link.target === '_blank' || link.origin !== location.origin) return;
-    if (link.pathname.indexOf(postPath + '/attachment/') !== 0) return;
+    var launch = link.classList.contains('glry_launch');
+    if (!launch && link.pathname.indexOf(postPath + '/attachment/') !== 0) return;
 
     e.preventDefault();
     request.then(function () {
-      var index = indexOfUrl(link.href);
+      var index = launch && album.photos.length ? 0 : indexOfUrl(link.href);
       if (index < 0) throw new Error('Photo not in album');
       go(index);
     }).catch(function () {

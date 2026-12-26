@@ -67,6 +67,22 @@ for ( $album = 1; $album <= BNW_ALBUMS; $album++ ) {
   );
   for ( $number = 1; $number <= BNW_PHOTOS; $number++ ) {
     $photo_id = bnw_seed_photo( $post_id, $album, $number );
+    if ( $number <= 2 ) {
+      foreach ( array( array( 'Leather Tote', '$900', 16.6 * $number, 50 ), array( 'Snakeskin Clutch', '$450', 75, 80 ) ) as $product ) {
+        add_post_meta(
+          $photo_id,
+          'glry_tag',
+          array(
+            'glry_tag_title'     => $product[0],
+            'glry_tag_price'     => $product[1],
+            'glry_tag_via'       => 'Demo Store',
+            'glry_tag_link'      => 'https://example.com/',
+            'glry_tag_mark_posx' => $product[2],
+            'glry_tag_mark_posy' => $product[3],
+          )
+        );
+      }
+    }
     // Odd albums get a featured image, even ones exercise the first photo fallback.
     if ( 1 === $number && $album % 2 ) {
       set_post_thumbnail( $post_id, $photo_id );

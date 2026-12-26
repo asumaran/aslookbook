@@ -8,6 +8,13 @@ function glry_plugin_url($path_file)
 }
 
 
+// Changes with the file, so browsers never keep an old copy
+function glry_asset_version($path_file)
+{
+  return filemtime( dirname( __FILE__ ) . '/' . $path_file );
+}
+
+
 // Retorna solo la url del attachment
 function glry_adjacent_image_link($prev = true) {
 
