@@ -59,7 +59,7 @@ for ( $album = 1; $album <= BNW_ALBUMS; $album++ ) {
   $post_id = wp_insert_post(
     array(
       'post_title'   => "Demo album $album",
-      'post_content' => "Demo post for album $album.",
+      'post_content' => "Demo post for album $album.\n\n[gallery link=\"post\" columns=\"5\"]",
       'post_status'  => 'publish',
       'post_date'    => sprintf( '2024-01-%02d 10:00:00', $album ),
       'tags_input'   => array( 'Gallery' ),
