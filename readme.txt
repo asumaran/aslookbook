@@ -23,7 +23,7 @@ aslookbook turns the photos of a post into a gallery that opens over the post. Y
 
 Photos of drafts, private posts and password-protected posts stay hidden.
 
-The source code is at https://github.com/asumaran/bnw-gallery
+The source code is at https://github.com/asumaran/aslookbook
 
 == Installation ==
 

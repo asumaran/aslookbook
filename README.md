@@ -2,7 +2,7 @@
 
 A WordPress plugin that opens the photos of a post in a gallery over the post. Each photo has its own URL, and you can pin products on it with a price and a link to the store.
 
-**[Try the demo in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/asumaran/bnw-gallery/master/dev/demo.json)**. It runs a full WordPress with [WordPress Playground](https://wordpress.org/playground/), already logged in as admin. Nothing to install, and closing the tab deletes it.
+**[Try the demo in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/asumaran/aslookbook/master/dev/demo.json)**. It runs a full WordPress with [WordPress Playground](https://wordpress.org/playground/), already logged in as admin. Nothing to install, and closing the tab deletes it.
 
 ![A photo with two products pinned on it, open over a post](docs/gallery.png)
 
@@ -28,7 +28,7 @@ WordPress 6.0 and PHP 7.4, or newer.
 
 ## Installation
 
-1. Download `aslookbook.zip` from the [latest release](https://github.com/asumaran/bnw-gallery/releases/latest).
+1. Download `aslookbook.zip` from the [latest release](https://github.com/asumaran/aslookbook/releases/latest).
 2. In WordPress, go to Plugins > Add New > Upload Plugin, choose the file and activate it.
 
 ## Usage
