@@ -42,7 +42,7 @@ En WordPress 6.4 o superior las páginas de adjuntos vienen desactivadas en inst
 
 ### 0.3 ###
 * Las fotos se abren sobre el post, sin salir del artículo, y la URL cambia con cada foto
-* Compatible con PHP 8
+* Compatible con PHP 8 (probado en 8.5)
 
 ### 0.2 ###
 * Compatible with the latest version of WordPress
