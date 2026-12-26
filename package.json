@@ -5,5 +5,5 @@
     "start": "npx -y @wp-playground/cli@3.1.72 server --port=9400 --php=8.5 --wp=latest --mount=.:/wordpress/wp-content/plugins/aslookbook --blueprint=dev/blueprint.json",
     "build": "git archive --format=zip --prefix=aslookbook/ -o aslookbook.zip HEAD"
   },
-  "version": "0.4.0"
+  "version": "0.4.1"
 }

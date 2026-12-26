@@ -22,7 +22,7 @@ jQuery(function ($) {
 
   var BaseView = Backbone.View.extend({
     render: function () {
-      this.$el.html(_.template($('#' + this.template).html())(this.data()));
+      this.$el.html(wp.template('glry-' + this.template)(this.data()));
       return this;
     },
     data: function () { return this.model.toJSON(); }

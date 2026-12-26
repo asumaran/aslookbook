@@ -47,6 +47,10 @@ Log in at `/wp-admin/` with `admin` and `password`. Every start creates the site
 
 ## Changelog
 
+### 0.4.1
+
+- Use the WordPress template syntax
+
 ### 0.4.0
 
 - Rename the plugin from BnW Gallery to aslookbook. To update from 0.3.0, install the new one and delete the old one. Photos, products and URLs stay the same
