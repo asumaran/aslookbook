@@ -3,7 +3,7 @@
  * Plugin Name: aslookbook
  * Plugin URI: https://github.com/asumaran/bnw-gallery
  * Description: Shoppable photo galleries. Photos open over the post, each with its own URL and products pinned on the picture.
- * Version: 0.4.2
+ * Version: 0.5.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Alfredo Sumaran
@@ -26,6 +26,7 @@ add_filter( 'pre_option_wp_attachment_pages_enabled', 'glry_enable_photo_pages' 
 add_filter( 'template_include', 'glry_template', 99 );
 add_action( 'wp_enqueue_scripts', 'glry_enqueue_assets' );
 add_filter( 'the_content', 'glry_add_launch_button' );
+add_filter( 'wp_get_attachment_image_attributes', 'glry_add_photo_id', 10, 2 );
 
 register_activation_hook( __FILE__, 'glry_activate' );
 register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
@@ -70,6 +71,14 @@ function glry_current_view() {
     );
   }
   if ( is_singular( 'post' ) && null !== get_query_var( 'album', null ) && glry_can_view_album( $post ) ) {
+    $photo_id = (int) get_query_var( 'album' );
+    if ( $photo_id && in_array( $photo_id, wp_list_pluck( glry_get_photos( $post->ID ), 'ID' ), true ) ) {
+      return array(
+        'type'  => 'photo',
+        'album' => $post->ID,
+        'photo' => $photo_id,
+      );
+    }
     return array(
       'type'  => 'album',
       'album' => $post->ID,
@@ -124,6 +133,14 @@ function glry_enqueue_assets() {
       'album'         => $album,
     )
   );
+}
+
+// Image blocks already have their ID in a class, the [gallery] shortcode does not.
+function glry_add_photo_id( $attributes, $attachment ) {
+  if ( is_singular( 'post' ) ) {
+    $attributes['data-glry-photo'] = $attachment->ID;
+  }
+  return $attributes;
 }
 
 function glry_add_launch_button( $content ) {

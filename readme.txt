@@ -4,7 +4,7 @@ Tags: gallery, lookbook, shoppable, photos, hotspots
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.2
+Stable tag: 0.5.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,7 +16,7 @@ aslookbook turns the photos of a post into a gallery that opens over the post. Y
 
 * The URL changes with each photo, so the back button works and links can be shared.
 * A shared photo URL opens that photo on its own page, with links to the post and the whole album.
-* Products are placed by clicking on the photo in the admin. Visitors see them as marks on the photo and as a list next to it.
+* Products are placed by clicking on the photo while you edit the post, in the block editor and in the classic editor. Visitors see them as marks on the photo and as a list next to it.
 * A page lists every post with a gallery.
 * It works with any permalink structure and on phones.
 * It does not need WooCommerce and does not connect to any external service.
@@ -28,14 +28,20 @@ The source code is at https://github.com/asumaran/bnw-gallery
 == Installation ==
 
 1. Upload the plugin and activate it.
-2. Create a post, upload the photos from it and insert them as a gallery whose images link to the attachment page.
+2. Create a post and add a Gallery block, or a gallery in the classic editor.
 3. Add the tag "Gallery" to the post. This adds the Launch Gallery button after the content and lists the post in the galleries page, which is the archive of that tag.
 
 == Frequently Asked Questions ==
 
 = How do I pin a product on a photo? =
 
-Open the photo from the Media Library, click "Edit more details" and find the "Gallery products" box. Click on the photo where the product is, fill in the fields and update.
+In the block editor, select a photo of the gallery and click "Products" in its toolbar. In the classic editor, use the "Gallery products" box below the content.
+
+Click on the photo where the product is and fill in the fields. Drag a mark to move it. Products are saved as you edit them and belong to the photo, so they appear in every gallery that uses it.
+
+= Which photos does the gallery show? =
+
+The photos of the galleries in the post, in the same order. A post without galleries shows the images uploaded to it.
 
 = Does it change my theme? =
 
@@ -46,6 +52,12 @@ It uses its own page for the archive of the "gallery" tag, for the albums and fo
 No. Each product links to the store you choose.
 
 == Changelog ==
+
+= 0.5.0 =
+* Edit the products of each photo from the post, in the block editor and in the classic editor.
+* Drag the marks to move them.
+* Show the photos of the galleries in the post, in the same order, including photos uploaded to other posts.
+* Open the gallery from photos without a link or linked to the image file.
 
 = 0.4.2 =
 * Sanitize each product field as it is read.

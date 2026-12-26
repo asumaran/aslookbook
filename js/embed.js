@@ -90,11 +90,37 @@
     dialog.close();
   }
 
+  // The photo an image of a gallery shows. Links to other places keep working,
+  // and so does the "Enlarge on click" option of WordPress.
+  function indexOfImage(image) {
+    if (!image || !image.closest('.wp-block-gallery, .gallery') || image.closest('[data-wp-interactive="core/image"]')) return -1;
+    var id = Number(image.dataset.glryPhoto || (/\bwp-image-(\d+)/.exec(image.className) || [])[1]);
+    var index = album.photos.findIndex(function (photo) { return photo.id === id; });
+    var link = image.closest('a[href]');
+    if (index < 0 || !link) return index;
+    var key = GLRY_photo.key(link.href);
+    var photo = album.photos[index];
+    return key === GLRY_photo.key(photo.full_src) || key === GLRY_photo.key(photo.page) ? index : -1;
+  }
+
+  document.querySelectorAll('.wp-block-gallery img, .gallery img').forEach(function (image) {
+    if (image.closest('a[href]') || indexOfImage(image) < 0) return;
+    image.classList.add('glry_open');
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    image.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      go(indexOfImage(image));
+    });
+  });
+
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var link = e.target.closest('a[href]');
-    if (!link || link.target === '_blank' || link.origin !== location.origin) return;
-    var index = link.classList.contains('glry_launch') ? 0 : indexOfUrl(link.href);
+    if (link && link.target === '_blank') return;
+    var index = link && link.classList.contains('glry_launch') ? 0 : link ? indexOfUrl(link.href) : -1;
+    if (index < 0) index = indexOfImage(e.target.closest('img') || (link && link.querySelector('img')));
     if (index < 0) return;
     e.preventDefault();
     go(index);

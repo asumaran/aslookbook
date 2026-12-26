@@ -50,8 +50,24 @@
 .glry_launch { display: inline-block; padding: 12px 20px; background: #222; color: #fff; text-decoration: none; }
 .glry_launch:hover { background: #444; color: #fff; }
 
-#glry_tags_editor .glry_marked .is-active .glry_mark_button { background: #c0392b; }
+
+.glry_open { cursor: pointer; }
+
+.glry_products .glry_marked img { cursor: crosshair; }
+.glry_products .glry_mark_button { cursor: move; touch-action: none; }
+.glry_products .glry_marked .is-active .glry_mark_button { background: #c0392b; }
 .glry_tag_row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 12px; }
 .glry_tag_row label { flex: 1 1 140px; }
 .glry_tag_row input { width: 100%; }
 .glry_tag_list a.glry_tag_item:hover { color: #222; }
+
+.glry_photo_list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.glry_photo_button { position: relative; padding: 0; border: 3px solid transparent; background: none; cursor: pointer; line-height: 0; }
+.glry_photo_button[aria-pressed="true"] { border-color: #3858e9; }
+.glry_photo_button img { width: 80px; height: 80px; object-fit: cover; }
+.glry_photo_button span:not(:empty) { position: absolute; right: 4px; bottom: 4px; min-width: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 10px; background: #222; color: #fff; font-size: 12px; line-height: 20px; }
+.glry_save_status { min-height: 20px; color: #757575; }
+/* Leave room for the fields next to the photo. */
+.glry_products_modal .glry_marked { display: block; width: fit-content; margin: 0 auto; }
+.glry_products_modal .glry_marked img { width: auto; max-width: 100%; max-height: 45vh; }
+@media (min-width: 960px) { .glry_products_modal { width: 900px; } }

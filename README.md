@@ -10,7 +10,8 @@ A WordPress plugin that opens the photos of a post in a gallery over the post. E
 
 - The gallery opens over the post. The URL changes with each photo, so the back button works and links can be shared.
 - Opening a shared photo URL shows that photo on its own page, with links to the post and the whole album.
-- Products have a title, price, store and link. You place them by clicking on the photo in the admin.
+- Products have a title, price, store and link. You place them by clicking on the photo while you edit the post.
+- Works with the block editor and the classic editor.
 - A page lists every post with a gallery.
 - Works with any permalink structure and on phones.
 
@@ -25,14 +26,16 @@ WordPress 6.0 and PHP 7.4, or newer.
 
 ## Usage
 
-1. Create a post, upload the photos from it and insert them as a gallery whose images link to the attachment page.
+1. Create a post and add a Gallery block, or a gallery in the classic editor.
 2. Add the tag `Gallery` to the post. This adds the Launch Gallery button after the content and lists the post in `/tag/gallery/`.
 
-To pin products, open a photo from the Media Library, click "Edit more details" and find the "Gallery products" box. Click on the photo where the product is, fill in the fields and update.
+To pin products in the block editor, select a photo of the gallery and click "Products" in its toolbar. In the classic editor, use the "Gallery products" box below the content. Click on the photo where the product is and fill in the fields. Drag a mark to move it.
 
-![Gallery products box in the admin](docs/admin.png)
+Products are saved as you edit them. They belong to the photo, so they appear in every gallery that uses it.
 
-The plugin only shows photos uploaded to a published post. Photos of drafts, private posts and password-protected posts stay hidden.
+![Editing the products of a photo in the block editor](docs/admin.png)
+
+The gallery shows the photos of the galleries in the post, in the same order. A post without galleries shows the images uploaded to it. Photos of drafts, private posts and password-protected posts stay hidden.
 
 ## Development
 
@@ -46,6 +49,13 @@ npm run build  # aslookbook.zip from the last commit
 Log in at `/wp-admin/` with `admin` and `password`. Every start creates the site again, so changes made in it are lost.
 
 ## Changelog
+
+### 0.5.0
+
+- Edit the products of each photo from the post, in the block editor and in the classic editor
+- Drag the marks to move them
+- Show the photos of the galleries in the post, in the same order, including photos uploaded to other posts
+- Open the gallery from photos without a link or linked to the image file
 
 ### 0.4.2
 

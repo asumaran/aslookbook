@@ -72,19 +72,36 @@ foreach ( DEMO_ALBUMS as $index => $name ) {
     array(
       'post_title'   => $name,
       'post_name'    => "demo-album-$album",
-      'post_content' => "Click on a photo, or launch the gallery below.\n\n[gallery link=\"post\" columns=\"5\"]",
+      'post_content' => '',
       'post_status'  => 'publish',
       'post_date'    => sprintf( '2024-01-%02d 10:00:00', $album ),
       'tags_input'   => array( 'Gallery' ),
     )
   );
+  $images = '';
   for ( $number = 1; $number <= DEMO_PHOTOS; $number++ ) {
     $photo_id = demo_seed_photo( $post_id, $album, $number );
     // Odd albums get a featured image, even ones exercise the first photo fallback.
     if ( 1 === $number && $album % 2 ) {
       set_post_thumbnail( $post_id, $photo_id );
     }
+    $images .= sprintf(
+      '<!-- wp:image {"id":%1$d,"sizeSlug":"large","linkDestination":"none"} --><figure class="wp-block-image size-large"><img src="%2$s" alt="%3$s" class="wp-image-%1$d"/></figure><!-- /wp:image -->',
+      $photo_id,
+      esc_url( wp_get_attachment_image_url( $photo_id, 'large' ) ),
+      esc_attr( get_post_meta( $photo_id, '_wp_attachment_image_alt', true ) )
+    );
   }
+  // One post uses the shortcode of the classic editor.
+  $content = 2 === $album
+    ? "Click on a photo, or launch the gallery below.\n\n[gallery link=\"post\" columns=\"5\"]"
+    : '<!-- wp:paragraph --><p>Click on a photo, or launch the gallery below.</p><!-- /wp:paragraph --><!-- wp:gallery {"linkTo":"none"} --><figure class="wp-block-gallery has-nested-images columns-default is-cropped">' . $images . '</figure><!-- /wp:gallery -->';
+  wp_update_post(
+    array(
+      'ID'           => $post_id,
+      'post_content' => $content,
+    )
+  );
 }
 
 flush_rewrite_rules();
