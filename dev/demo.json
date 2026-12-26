@@ -1,6 +1,6 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
-  "meta": { "title": "BnW Gallery demo", "author": "asumaran" },
+  "meta": { "title": "aslookbook demo", "author": "asumaran" },
   "landingPage": "/uncategorized/demo-album-1.html",
   "login": true,
   "steps": [
@@ -12,11 +12,11 @@
         "ref": "master",
         "refType": "branch"
       },
-      "options": { "activate": false, "targetFolderName": "bnw-gallery" }
+      "options": { "activate": false, "targetFolderName": "aslookbook" }
     },
     {
       "step": "runPHP",
-      "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/plugins/bnw-gallery/dev/seed.php';"
+      "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/plugins/aslookbook/dev/seed.php';"
     }
   ]
 }

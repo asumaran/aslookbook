@@ -3,7 +3,7 @@
   "steps": [
     {
       "step": "runPHP",
-      "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/plugins/bnw-gallery/dev/seed.php';"
+      "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/plugins/aslookbook/dev/seed.php';"
     }
   ]
 }

@@ -9,7 +9,7 @@ add_action( 'rest_api_init', 'glry_register_routes' );
 
 function glry_register_routes() {
   register_rest_route(
-    'bnw-gallery/v1',
+    'aslookbook/v1',
     '/galleries',
     array(
       'methods'             => 'GET',
@@ -25,7 +25,7 @@ function glry_register_routes() {
     )
   );
   register_rest_route(
-    'bnw-gallery/v1',
+    'aslookbook/v1',
     '/albums/(?P<id>\d+)',
     array(
       'methods'             => 'GET',

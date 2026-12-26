@@ -1,28 +1,56 @@
-=== BnW Gallery ===
+=== aslookbook ===
 Contributors: asumaran
-Tags: gallery, photos, lightbox, products
+Tags: gallery, lookbook, shoppable, photos, hotspots
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Open the photos of a post in a gallery over the post, with one URL per photo and products pinned on the pictures.
+Shoppable photo galleries. Photos open over the post, each with its own URL and products pinned on the picture.
 
 == Description ==
 
-The gallery opens over the post and the URL changes with each photo, so the back button works and links can be shared. You can pin products on a photo with a title, price, store and link.
+aslookbook turns the photos of a post into a gallery that opens over the post. You can pin products on each photo with a title, price, store and link.
+
+* The URL changes with each photo, so the back button works and links can be shared.
+* A shared photo URL opens that photo on its own page, with links to the post and the whole album.
+* Products are placed by clicking on the photo in the admin. Visitors see them as marks on the photo and as a list next to it.
+* A page lists every post with a gallery.
+* It works with any permalink structure and on phones.
+* It does not need WooCommerce and does not connect to any external service.
+
+Photos of drafts, private posts and password-protected posts stay hidden.
+
+The source code is at https://github.com/asumaran/bnw-gallery
 
 == Installation ==
 
 1. Upload the plugin and activate it.
-2. Create a post with a gallery whose images link to the attachment page.
-3. Add the tag "Gallery" to the post.
+2. Create a post, upload the photos from it and insert them as a gallery whose images link to the attachment page.
+3. Add the tag "Gallery" to the post. This adds the Launch Gallery button after the content and lists the post in the galleries page, which is the archive of that tag.
 
-To pin products, open a photo from the Media Library, click "Edit more details" and use the "Gallery products" box.
+== Frequently Asked Questions ==
+
+= How do I pin a product on a photo? =
+
+Open the photo from the Media Library, click "Edit more details" and find the "Gallery products" box. Click on the photo where the product is, fill in the fields and update.
+
+= Does it change my theme? =
+
+It uses its own page for the archive of the "gallery" tag, for the albums and for the attachment pages of photos uploaded to a post. The rest of the site keeps your theme.
+
+= Does it sell the products? =
+
+No. Each product links to the store you choose.
 
 == Changelog ==
 
+= 0.4.0 =
+* Rename the plugin to aslookbook.
+* Move the REST API to aslookbook/v1.
+
 = 0.3.0 =
-* First version on the REST API, with the gallery over the post and products pinned on the photos.
+* Open the photos over the post, with products pinned on them.
+* Support any permalink structure and phones.

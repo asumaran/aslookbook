@@ -8,25 +8,25 @@ defined( 'ABSPATH' ) || exit;
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 
-const BNW_ALBUMS = array( 'Living Room Ideas', 'Reading Corners', 'Loft Style', 'Small Spaces', 'Bedroom Refresh', 'Desk Setups', 'Work From Home', 'Office Makeover', 'Minimal Desks', 'Afternoon Light', 'Coffee Corners', 'Editor Favorites' );
-const BNW_PHOTOS = 5;
+const DEMO_ALBUMS = array( 'Living Room Ideas', 'Reading Corners', 'Loft Style', 'Small Spaces', 'Bedroom Refresh', 'Desk Setups', 'Work From Home', 'Office Makeover', 'Minimal Desks', 'Afternoon Light', 'Coffee Corners', 'Editor Favorites' );
+const DEMO_PHOTOS = 5;
 
 if ( get_term_by( 'slug', 'gallery', 'post_tag' ) ) {
   return;
 }
 
-update_option( 'blogname', 'BnW Gallery' );
+update_option( 'blogname', 'aslookbook' );
 
 global $wp_rewrite;
 $wp_rewrite->set_permalink_structure( '/%category%/%postname%.html' );
 
-$result = activate_plugin( 'bnw-gallery/glry.php' );
+$result = activate_plugin( 'aslookbook/aslookbook.php' );
 if ( is_wp_error( $result ) ) {
   throw new Exception( $result->get_error_message() );
 }
 
 // Credits in photos/README.md.
-function bnw_seed_photo( $post_id, $album, $number ) {
+function demo_seed_photo( $post_id, $album, $number ) {
   static $photos = null;
   if ( null === $photos ) {
     $photos = json_decode( file_get_contents( __DIR__ . '/photos/photos.json' ), true );
@@ -66,7 +66,7 @@ function bnw_seed_photo( $post_id, $album, $number ) {
   return $id;
 }
 
-foreach ( BNW_ALBUMS as $index => $name ) {
+foreach ( DEMO_ALBUMS as $index => $name ) {
   $album   = $index + 1;
   $post_id = wp_insert_post(
     array(
@@ -78,8 +78,8 @@ foreach ( BNW_ALBUMS as $index => $name ) {
       'tags_input'   => array( 'Gallery' ),
     )
   );
-  for ( $number = 1; $number <= BNW_PHOTOS; $number++ ) {
-    $photo_id = bnw_seed_photo( $post_id, $album, $number );
+  for ( $number = 1; $number <= DEMO_PHOTOS; $number++ ) {
+    $photo_id = demo_seed_photo( $post_id, $album, $number );
     // Odd albums get a featured image, even ones exercise the first photo fallback.
     if ( 1 === $number && $album % 2 ) {
       set_post_thumbnail( $post_id, $photo_id );

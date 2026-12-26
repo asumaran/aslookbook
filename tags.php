@@ -62,7 +62,7 @@ function glry_tags_meta_box( $post ) {
 }
 
 function glry_tags_save( $post_id ) {
-  if ( ! isset( $_POST['glry_tags_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['glry_tags_nonce'] ), 'glry_tags_save' ) ) {
+  if ( ! isset( $_POST['glry_tags_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['glry_tags_nonce'] ) ), 'glry_tags_save' ) ) {
     return;
   }
   if ( ! current_user_can( 'edit_post', $post_id ) ) {

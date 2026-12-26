@@ -1,4 +1,4 @@
-# BnW Gallery
+# aslookbook
 
 A WordPress plugin that opens the photos of a post in a gallery over the post. Each photo has its own URL, and you can pin products on it with a price and a link to the store.
 
@@ -20,7 +20,7 @@ WordPress 6.0 and PHP 7.4, or newer.
 
 ## Installation
 
-1. Download `bnw-gallery.zip` from the [latest release](https://github.com/asumaran/bnw-gallery/releases/latest).
+1. Download `aslookbook.zip` from the [latest release](https://github.com/asumaran/bnw-gallery/releases/latest).
 2. In WordPress, go to Plugins > Add New > Upload Plugin, choose the file and activate it.
 
 ## Usage
@@ -40,12 +40,17 @@ You need Node.js. PHP, MySQL and Docker are not required.
 
 ```sh
 npm start      # WordPress with demo galleries on http://127.0.0.1:9400/tag/gallery/
-npm run build  # bnw-gallery.zip from the last commit
+npm run build  # aslookbook.zip from the last commit
 ```
 
 Log in at `/wp-admin/` with `admin` and `password`. Every start creates the site again, so changes made in it are lost.
 
 ## Changelog
+
+### 0.4.0
+
+- Rename the plugin from BnW Gallery to aslookbook. To update from 0.3.0, install the new one and delete the old one. Photos, products and URLs stay the same
+- The REST API moves to `aslookbook/v1`
 
 ### 0.3.0
 

@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: BnW Gallery
+ * Plugin Name: aslookbook
  * Plugin URI: https://github.com/asumaran/bnw-gallery
- * Description: Browse the photos of a post in a gallery over the post, with its own URL per photo and products pinned on the pictures.
- * Version: 0.3.0
+ * Description: Shoppable photo galleries. Photos open over the post, each with its own URL and products pinned on the picture.
+ * Version: 0.4.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Alfredo Sumaran
@@ -94,8 +94,8 @@ function glry_enqueue_assets() {
       'glry_scripts',
       'GLRY_data',
       array(
-        'albums_api'    => rest_url( 'bnw-gallery/v1/albums/' ),
-        'galleries_api' => rest_url( 'bnw-gallery/v1/galleries' ),
+        'albums_api'    => rest_url( 'aslookbook/v1/albums/' ),
+        'galleries_api' => rest_url( 'aslookbook/v1/galleries' ),
         'galleries_url' => glry_galleries_url(),
         'view'          => $view,
         'data'          => 'gallery' === $view['type'] ? glry_get_galleries( $view['paged'] ) : glry_get_album( get_post( $view['album'] ) ),
