@@ -13,6 +13,7 @@ include('helpers.php');
 
 // Add plugin CSS & Javascript
 add_action('template_redirect', 'glry_add_assets');
+add_action('wp_enqueue_scripts', 'glry_add_embed_assets');
 
 // Put in header gallery information in json format
 add_action('wp_head', 'add_gallery_data');
@@ -80,6 +81,28 @@ function glry_add_assets()
     wp_register_script( 'glry_scripts', glry_plugin_url('js/scripts.js'), array( 'jquery', 'glry_libs' ) );
     wp_enqueue_script( 'glry_scripts' );
   }
+}
+
+// Open the photos of a post in a dialog over the post itself
+function glry_add_embed_assets()
+{
+  if( ! is_singular('post') or get_query_var( 'album', null ) !== null )
+  {
+    return;
+  }
+
+  $post = get_queried_object();
+  $galleries_url = get_term_link('gallery', 'post_tag');
+
+  $data = array(
+            'api_url'       => add_query_arg( array( 'action' => 'get_album', 'albumname' => $post->post_name ), glry_plugin_url('api.php') ),
+            'post_url'      => get_permalink($post),
+            'galleries_url' => is_wp_error($galleries_url) ? home_url('/') : $galleries_url
+          );
+
+  wp_enqueue_style( 'glry_embed', glry_plugin_url('css/embed.css'), array(), '0.3' );
+  wp_enqueue_script( 'glry_embed', glry_plugin_url('js/embed.js'), array(), '0.3', true );
+  wp_add_inline_script( 'glry_embed', 'var GLRY_embed = '.wp_json_encode($data).';', 'before' );
 }
 
 function glry_image_template($single_template)

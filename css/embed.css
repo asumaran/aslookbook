@@ -1,0 +1,64 @@
+/* Dialog over the post. Everything is scoped so the theme stays untouched. */
+.glry_embed {
+  box-sizing: border-box;
+  width: min(960px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 40px;
+  overflow: auto;
+  border: 0;
+  background: #fff;
+  color: #333;
+  font: 12px/18px Helvetica, "Lucida Grande", Arial, sans-serif;
+  box-shadow: 0 2px 6px rgba(100, 100, 100, .3);
+}
+.glry_embed::backdrop { background: rgba(0, 0, 0, .7); }
+html:has(.glry_embed[open]) { overflow: hidden; }
+.glry_embed_header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 15px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #ededed;
+}
+.glry_embed .glry_embed_title {
+  margin: 0;
+  color: #757575;
+  font: bold 30px/33px Helvetica, "Lucida Grande", Arial, sans-serif;
+}
+.glry_embed_links { display: flex; gap: 14px; }
+.glry_embed a,
+.glry_embed button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #757575;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .3s;
+}
+.glry_embed a:hover,
+.glry_embed button:hover { color: #222; }
+.glry_embed button:disabled { visibility: hidden; }
+.glry_embed_body { display: flex; gap: 30px; }
+.glry_embed_sidebar { flex: 0 0 200px; }
+.glry_embed_nav {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ededed;
+}
+.glry_embed_photo { flex: 1; min-width: 0; text-align: center; }
+.glry_embed_photo img { max-width: 100%; max-height: calc(100vh - 220px); height: auto; }
+@media (max-width: 700px) {
+  .glry_embed { padding: 20px; }
+  .glry_embed_body { flex-direction: column; gap: 15px; }
+  .glry_embed_sidebar { flex-basis: auto; }
+}
